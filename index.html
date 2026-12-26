@@ -1,192 +1,497 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BAJÍO RÉCORDS | SITIO OFICIAL</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body {
-            background-color: #0d141d;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            width: 100%;
-            min-height: 100vh;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bajío Récords — Sello Discográfico</title>
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #141418;
+      --surface-hover: #1C1C22;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #F5F5F7;
+      --muted: #9E9EA8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
 
-        /* Pantalla 1: Bienvenida */
-        .hero-screen {
-            min-height: 100vh;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
 
-        .welcome-text {
-            font-size: 1.1rem;
-            color: #a0acba;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 500;
-            margin-bottom: 35px;
-        }
-        .btn-start {
-            background: #ffffff;
-            color: #0d141d;
-            padding: 16px 40px;
-            border-radius: 30px;
-            font-weight: 800;
-            font-size: 1rem;
-            letter-spacing: 1.5px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-        }
-        .btn-start:hover {
-            transform: scale(1.05);
-            background: #e2e8f0;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Pantalla 2: Menú Principal */
-        .main-content {
-            min-height: 100vh;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 60px 20px;
-        }
-        .container {
-            max-width: 420px;
-            width: 100%;
-            text-align: center;
-        }
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 900;
-            letter-spacing: -1px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-        }
-        .subtitle {
-            color: #7b8a9b;
-            font-size: 0.9rem;
-            margin-bottom: 30px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        .btn {
-            display: block;
-            width: 100%;
-            background: #172230;
-            color: #fff;
-            text-decoration: none;
-            padding: 16px 20px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            font-weight: 700;
-            border: 1px solid #27374d;
-            cursor: pointer;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            transition: all 0.2s ease;
-            text-align: center;
-            text-transform: uppercase;
-        }
-        .btn:hover {
-            background: #ffffff;
-            color: #0d141d;
-            border-color: #ffffff;
-        }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Desplegable de Artistas */
-        .dropdown-content {
-            display: none;
-            background: #131c28;
-            border: 1px solid #27374d;
-            border-radius: 12px;
-            padding: 10px;
-            margin-bottom: 14px;
-            text-align: left;
-        }
-        .artist-link {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 12px;
-            color: #cbd5e1;
-            text-decoration: none;
-            border-bottom: 1px solid #1e2c3d;
-            font-size: 0.9rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            transition: color 0.2s;
-        }
-        .artist-link:last-child { border-bottom: none; }
-        .artist-link:hover { color: #1DB954; }
-        .artist-link span { font-size: 0.75rem; color: #64748b; font-weight: 500; }
-        .show { display: block; }
-        .footer {
-            margin-top: 35px;
-            color: #475569;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-    </style>
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* Containers */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 96px 24px 72px;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.2s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0A0A0C;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .metric-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      margin-bottom: 36px;
+    }
+
+    .sec-kicker {
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .artist-art {
+      height: 150px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E1E26, #0E0E12);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Contact Form */
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--gold);
+      display: none;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      section {
+        padding: 52px 18px;
+      }
+      .form-box {
+        padding: 22px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- PANTALLA DE BIENVENIDA -->
-    <section class="hero-screen">
-        <img src="logo.png" alt="BAJÍO RÉCORDS LOGO" style="width: 120px; height: auto; display: block; margin: 0 auto 24px auto; border-radius: 16px;">
-        <p class="welcome-text">WELCOME TO BAJÍO RECORDS</p>
-        <button onclick="scrollToMenu()" class="btn-start">INICIO</button>
-    </section>
+  <header>
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">BAJÍO <span>RÉCORDS</span></a>
+      <nav>
+        <a href="#roster">Roster</a>
+        <a href="#servicios">Infraestructura</a>
+        <a href="#contacto">Contacto & Demos</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- PANTALLA DE MENÚ -->
-    <section id="menuSection" class="main-content">
-        <div class="container">
-            <h1>BAJÍO RÉCORDS</h1>
-            <p class="subtitle">SELLO DISCOGRÁFICO INDEPENDIENTE</p>
-            
-            <button onclick="toggleSpotify()" class="btn">🎧 CATÁLOGO EN SPOTIFY ▼</button>
-            
-            <div id="spotifyList" class="dropdown-content">
-                <a href="https://open.spotify.com/artist/1uLtlNQjKWd3GxKVDmeTzY?si=THr5XUYpT72OR7fGpKDkEA" target="_blank" class="artist-link">NUNCHO <span>ESCUCHAR ↗</span></a>
-                <a href="https://open.spotify.com/artist/702kG0xjEgJkTDZENxmAXc?si=cQ4pCKm7TkOnitlPEY6n8w" target="_blank" class="artist-link">JR MUSIC <span>ESCUCHAR ↗</span></a>
-                <a href="https://open.spotify.com/artist/5UwKQIN4liBc1FzEo4kQ7w?si=SQ9yCTe5SWyFp6uyW855NA" target="_blank" class="artist-link">LA IA RECORDS <span>ESCUCHAR ↗</span></a>
-                <a href="https://open.spotify.com/artist/6o2wCTaBd53hIhAanS8zrE?si=W9tVXxLCQqa_rGzx3qEBLA" target="_blank" class="artist-link">LA POSESIÓN NORTEÑA <span>ESCUCHAR ↗</span></a>
-                <a href="https://open.spotify.com/artist/23nvERBfyJniYS3nSwTMp3?si=89SbSdYZRre4tYmfjxKKEg" target="_blank" class="artist-link">GRUPO ZONA REGIA <span>ESCUCHAR ↗</span></a>
-            </div>
+  <main id="inicio" class="hero">
+    <div class="badge">Sello Discográfico Independiente • Regional Mexicano</div>
+    <h1>Gestión de Catálogo y Distribución Global</h1>
+    <p>Impulsamos proyectos de Norteño Sax, Sierreño y Corridos con estándares internacionales de producción, protección de derechos y presencia en las principales plataformas digitales.</p>
+    <div class="btn-row">
+      <a href="#roster" class="btn btn-primary">Ver Roster Oficial</a>
+      <a href="#contacto" class="btn btn-secondary">Enviar Demo / Licencias</a>
+    </div>
+  </main>
 
-            <a href="https://youtube.com/@bajiorecords?si=dyK-UbBvbm6tTZpc" target="_blank" class="btn">▶️ CANAL DE YOUTUBE</a>
-            <a href="https://www.instagram.com/bajio_records_music?stkn=NjhiOXpyeGU0Y20w&utm_source=qr" target="_blank" class="btn">📸 INSTAGRAM OFICIAL</a>
-            <a href="mailto:bajiomusicgroup@hotmail.com" class="btn">📩 ENVÍO DE DEMOS / CONTACTO</a>
+  <div class="metrics">
+    <div>
+      <div class="metric-val">2.7M+</div>
+      <div class="metric-lbl">Reproducciones</div>
+    </div>
+    <div>
+      <div class="metric-val">Global</div>
+      <div class="metric-lbl">Distribución DSP</div>
+    </div>
+    <div>
+      <div class="metric-val">100%</div>
+      <div class="metric-lbl">Registro ISRC / UPC</div>
+    </div>
+    <div>
+      <div class="metric-val">IMPI</div>
+      <div class="metric-lbl">Marca Registrada</div>
+    </div>
+  </div>
 
-            <div class="footer">
-                &copy; BAJÍO RÉCORDS. TODOS LOS DERECHOS RESERVADOS.
-            </div>
+  <section id="roster">
+    <div class="sec-head">
+      <div class="sec-kicker">Artistas</div>
+      <h2>Roster Oficial</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="artist-art">Estilo Cuadra</div>
+        <h3>Estilo Cuadra</h3>
+        <p>Proyecto insignia enfocado en Regional Mexicano moderno con alto rendimiento en playlists y plataformas de streaming.</p>
+        <span class="tag">Distribución Global</span>
+      </div>
+      <div class="card">
+        <div class="artist-art">JR Sierreño</div>
+        <h3>JR Sierreño</h3>
+        <p>Sonido sierreño auténtico combinado con producción limpia, visualizers y lanzamientos constantes.</p>
+        <span class="tag">Sierreño</span>
+      </div>
+      <div class="card">
+        <div class="artist-art">JR Music</div>
+        <h3>JR Music</h3>
+        <p>Catálogo versátil con fusiones de Norteño Sax, corridos y colaboraciones multi-artista.</p>
+        <span class="tag">Norteño Sax</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="sec-head">
+      <div class="sec-kicker">Corporativo</div>
+      <h2>Infraestructura del Sello</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Distribución & Metadata</h3>
+        <p>Entrega en Spotify, Apple Music, Amazon Music y YouTube con gestión precisa de códigos ISRC, UPC y perfiles oficiales.</p>
+      </div>
+      <div class="card">
+        <h3>Derechos & Regalías</h3>
+        <p>Registro fonográfico ante INDAUTOR, licencias mecánicas para covers y recaudación internacional de derechos conexos.</p>
+      </div>
+      <div class="card">
+        <h3>Producción & Mezcla</h3>
+        <p>Grabación, mezcla y masterización especializada en Regional Mexicano, además de dirección visual para lanzamientos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="sec-head" style="text-align:center;">
+      <div class="sec-kicker">Alianzas & A&amp;R</div>
+      <h2>Contacto y Envío de Demos</h2>
+    </div>
+    <div class="form-box">
+      <form id="demoForm">
+        <div class="field">
+          <label for="nombre">Nombre o Proyecto Artístico</label>
+          <input type="text" id="nombre" required placeholder="Ej. Los del Bajío" />
         </div>
-    </section>
+        <div class="field">
+          <label for="correo">Correo Electrónico</label>
+          <input type="email" id="correo" required placeholder="tu@correo.com" />
+        </div>
+        <div class="field">
+          <label for="motivo">Motivo</label>
+          <select id="motivo">
+            <option>Envío de Demo / A&amp;R</option>
+            <option>Licencias y Sincronización</option>
+            <option>Distribución / Alianzas</option>
+            <option>Prensa y Contrataciones</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mensaje">Mensaje o Enlace</label>
+          <textarea id="mensaje" required placeholder="Pega el enlace a tu demo o cuéntanos tu propuesta..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Solicitud</button>
+        <div class="status" id="statusMsg">Solicitud lista. Para recibir correos reales, conecta tu correo en la acción del formulario o añade tu email en el pie de página.</div>
+      </form>
+    </div>
+  </section>
 
-    <script>
-        function scrollToMenu() {
-            document.getElementById("menuSection").scrollIntoView({ 
-                behavior: 'smooth' 
-            });
-        }
+  <footer>
+    <p><strong>Bajío Récords</strong> © 2026 — Todos los derechos reservados.</p>
+    <p style="margin-top:6px;">Distribución Digital • Gestión de Catálogo • Producción Musical</p>
+  </footer>
 
-        function toggleSpotify() {
-            document.getElementById("spotifyList").classList.toggle("show");
-        }
-    </script>
+  <script>
+    document.getElementById("demoForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("statusMsg");
+      msg.style.display = "block";
+      this.reset();
+    });
+  </script>
+
 </body>
 </html>
